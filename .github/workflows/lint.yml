@@ -32,10 +32,11 @@ jobs:
         with:
           version: 2026.10.17 # pinned; bump by hand
         env:
-          # govulncheck needs a modern Go compiler to build, while this module's
-          # floor is 1.24; setup-go pins GOTOOLCHAIN=local, which would fail
-          # the install. Let the tool BUILD fetch the toolchain it needs; the
-          # tests themselves still run on the floor version.
+          # govulncheck may need a newer Go compiler to build than this
+          # module's go directive; setup-go pins GOTOOLCHAIN=local, which
+          # would fail the install. Let the tool build fetch the toolchain it
+          # needs; the tests themselves still run on the version go.mod
+          # declares.
           GOTOOLCHAIN: auto
 
       - name: golangci-lint
@@ -64,10 +65,11 @@ jobs:
         with:
           version: 2026.10.17 # pinned; bump by hand
         env:
-          # govulncheck needs a modern Go compiler to build, while this module's
-          # floor is 1.24; setup-go pins GOTOOLCHAIN=local, which would fail
-          # the install. Let the tool BUILD fetch the toolchain it needs; the
-          # tests themselves still run on the floor version.
+          # govulncheck may need a newer Go compiler to build than this
+          # module's go directive; setup-go pins GOTOOLCHAIN=local, which
+          # would fail the install. Let the tool build fetch the toolchain it
+          # needs; the tests themselves still run on the version go.mod
+          # declares.
           GOTOOLCHAIN: auto
 
       - name: Check go.mod is tidy

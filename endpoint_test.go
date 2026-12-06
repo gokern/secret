@@ -282,3 +282,16 @@ func TestStripURLError_timeoutIsStillATimeout(t *testing.T) {
 	assert.True(t, timeout.Timeout())
 	assert.NotContains(t, got.Error(), srv.URL)
 }
+
+func TestStripURLError_parseFailureDoesNotQuoteTheInput(t *testing.T) {
+	t.Parallel()
+
+	badPort := "1x2"
+	_, err := url.Parse("https://user:SECRET@host:" + badPort + "/path")
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "1x2", "precondition: the stdlib error quotes the input")
+
+	got := secret.StripURLError(err)
+
+	assert.Equal(t, "parse: invalid URL", got.Error())
+}

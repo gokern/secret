@@ -21,7 +21,7 @@ repeats the URL with its token. `secret` closes those paths at the source:
 go get github.com/gokern/secret
 ```
 
-Requires Go 1.27.4+.
+Requires Go 1.26+.
 
 ```go
 type Config struct {
@@ -51,8 +51,9 @@ Limits that come from the standard library, not from this package:
 
 - `fmt` cannot call a method on an unexported struct field; keep a `Value` in an
   exported one.
-- `fmt` handles `%p` before it consults any method, and `go vet` rejects it for
-  a string.
+- `fmt` handles `%p` before it consults any method, and prints the raw value
+  for `%w` outside `fmt.Errorf`'s error operands; `go vet` rejects both for a
+  string.
 - `encoding/json` writes the keys of a string-kinded map directly; do not key a
   map by `Value`.
 - A `Value` handed to a database driver or an encoder as data would be written

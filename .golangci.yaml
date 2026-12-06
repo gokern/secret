@@ -41,7 +41,6 @@ linters:
         - error
         - empty
         - stdlib
-        - generic # Get/Or return the type parameter T
     revive:
       # The revive defaults, with the two naming rules tightened: a receiver is
       # one or two letters, and initialisms keep one case.

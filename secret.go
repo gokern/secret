@@ -12,8 +12,8 @@ const Redacted = "[REDACTED]"
 // Value is a string that must never be printed: a key, a token, or a URL that
 // can carry a credential. fmt prints it as [Redacted] under every verb and
 // flag, %v, %+v and %#v included, also as a field of a struct that is printed
-// whole. The one exception is %p, which fmt handles before it consults any
-// method and which go vet rejects for a string. encoding/json, every encoder
+// whole. The exceptions are %p and %w, which fmt handles before it consults any
+// method or as a bad verb; go vet rejects both for a string. encoding/json, every encoder
 // that honours [encoding.TextMarshaler], and log/slog write [Redacted] too.
 //
 // That holds when a Value is printed itself or sits in an exported field. fmt

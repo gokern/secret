@@ -5,6 +5,11 @@ import (
 	"net/url"
 )
 
+// parseOp is the operation [url.Parse] reports in its [url.Error].
+const parseOp = "parse"
+
+var errInvalidURL = errors.New("invalid URL")
+
 // unparseable is what [Endpoint] returns for a value net/url refuses.
 const unparseable = "<unparseable endpoint>"
 
@@ -23,6 +28,8 @@ func Endpoint(raw string) string {
 }
 
 // StripURLError removes the URL from a *[url.Error] anywhere in err's chain.
+// The cause of a URL parse failure, which can quote a fragment of the input
+// such as an invalid port, is replaced by "invalid URL".
 // The text net/http returns for a failed request repeats the full request URL,
 // credentials included. The result renders as the operation and the cause,
 // for example "Get: dial tcp: lookup api.example: no such host", and unwraps
@@ -37,6 +44,10 @@ func StripURLError(err error) error {
 	urlErr, ok := errors.AsType[*url.Error](err)
 	if !ok {
 		return err
+	}
+
+	if urlErr.Op == parseOp {
+		return &strippedError{op: parseOp, err: errInvalidURL}
 	}
 
 	return &strippedError{op: urlErr.Op, err: StripURLError(urlErr.Err)}
